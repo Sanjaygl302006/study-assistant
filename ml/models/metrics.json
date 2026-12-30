@@ -1,0 +1,146 @@
+{
+  "math score": {
+    "best_model": "Ridge",
+    "model_path": "C:\\Users\\ASUS\\Downloads\\study-assistant\\ml\\models\\math_score_model.joblib",
+    "metrics": {
+      "cv_mae": 10.615,
+      "test_mae": 11.271,
+      "test_rmse": 14.16,
+      "test_r2": 0.176
+    },
+    "all_models": {
+      "LinearRegression": {
+        "cv_mae": 10.616,
+        "test_mae": 11.27,
+        "test_rmse": 14.16,
+        "test_r2": 0.176
+      },
+      "Ridge": {
+        "cv_mae": 10.615,
+        "test_mae": 11.271,
+        "test_rmse": 14.16,
+        "test_r2": 0.176
+      },
+      "RandomForest": {
+        "cv_mae": 11.406,
+        "test_mae": 11.951,
+        "test_rmse": 15.232,
+        "test_r2": 0.0465
+      },
+      "GradientBoosting": {
+        "cv_mae": 10.944,
+        "test_mae": 11.522,
+        "test_rmse": 14.617,
+        "test_r2": 0.122
+      }
+    }
+  },
+  "reading score": {
+    "best_model": "Ridge",
+    "model_path": "C:\\Users\\ASUS\\Downloads\\study-assistant\\ml\\models\\reading_score_model.joblib",
+    "metrics": {
+      "cv_mae": 10.393,
+      "test_mae": 10.833,
+      "test_rmse": 13.794,
+      "test_r2": 0.1592
+    },
+    "all_models": {
+      "LinearRegression": {
+        "cv_mae": 10.396,
+        "test_mae": 10.83,
+        "test_rmse": 13.792,
+        "test_r2": 0.1594
+      },
+      "Ridge": {
+        "cv_mae": 10.393,
+        "test_mae": 10.833,
+        "test_rmse": 13.794,
+        "test_r2": 0.1592
+      },
+      "RandomForest": {
+        "cv_mae": 11.282,
+        "test_mae": 11.484,
+        "test_rmse": 14.756,
+        "test_r2": 0.0377
+      },
+      "GradientBoosting": {
+        "cv_mae": 10.686,
+        "test_mae": 11.144,
+        "test_rmse": 14.235,
+        "test_r2": 0.1045
+      }
+    }
+  },
+  "writing score": {
+    "best_model": "Ridge",
+    "model_path": "C:\\Users\\ASUS\\Downloads\\study-assistant\\ml\\models\\writing_score_model.joblib",
+    "metrics": {
+      "cv_mae": 10.127,
+      "test_mae": 10.195,
+      "test_rmse": 13.324,
+      "test_r2": 0.2634
+    },
+    "all_models": {
+      "LinearRegression": {
+        "cv_mae": 10.129,
+        "test_mae": 10.193,
+        "test_rmse": 13.321,
+        "test_r2": 0.2637
+      },
+      "Ridge": {
+        "cv_mae": 10.127,
+        "test_mae": 10.195,
+        "test_rmse": 13.324,
+        "test_r2": 0.2634
+      },
+      "RandomForest": {
+        "cv_mae": 10.967,
+        "test_mae": 10.907,
+        "test_rmse": 14.36,
+        "test_r2": 0.1445
+      },
+      "GradientBoosting": {
+        "cv_mae": 10.381,
+        "test_mae": 10.455,
+        "test_rmse": 13.806,
+        "test_r2": 0.2092
+      }
+    }
+  },
+  "average_score": {
+    "best_model": "Ridge",
+    "model_path": "C:\\Users\\ASUS\\Downloads\\study-assistant\\ml\\models\\average_score_model.joblib",
+    "metrics": {
+      "cv_mae": 10.086,
+      "test_mae": 10.493,
+      "test_rmse": 13.403,
+      "test_r2": 0.1619
+    },
+    "all_models": {
+      "LinearRegression": {
+        "cv_mae": 10.089,
+        "test_mae": 10.49,
+        "test_rmse": 13.402,
+        "test_r2": 0.1622
+      },
+      "Ridge": {
+        "cv_mae": 10.086,
+        "test_mae": 10.493,
+        "test_rmse": 13.403,
+        "test_r2": 0.1619
+      },
+      "RandomForest": {
+        "cv_mae": 10.958,
+        "test_mae": 11.136,
+        "test_rmse": 14.387,
+        "test_r2": 0.0344
+      },
+      "GradientBoosting": {
+        "cv_mae": 10.399,
+        "test_mae": 10.786,
+        "test_rmse": 13.886,
+        "test_r2": 0.1005
+      }
+    }
+  }
+}
