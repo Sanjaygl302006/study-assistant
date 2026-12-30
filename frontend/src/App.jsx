@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { api, getToken, setToken } from './api'
 import AuthModal from './components/AuthModal'
 import ChatPanel from './components/ChatPanel'
+import SideNav from './components/SideNav'
 import SourcesPanel from './components/SourcesPanel'
 import StudioPanel from './components/StudioPanel'
 import TopBar from './components/TopBar'
@@ -10,13 +11,16 @@ export default function App() {
   const [user, setUser] = useState(null)
   const [checkingAuth, setCheckingAuth] = useState(true)
   const [status, setStatus] = useState(null)
-  const [dark, setDark] = useState(true)
+  const [dark, setDark] = useState(false) // Light mint emerald theme matches mockup
   const [notebooks, setNotebooks] = useState([])
   const [activeNotebook, setActiveNotebook] = useState(null)
   const [documents, setDocuments] = useState([])
   const [selectedDocIds, setSelectedDocIds] = useState([])
   const [messages, setMessages] = useState([])
   const [notesRefreshKey, setNotesRefreshKey] = useState(0)
+  const [activeNav, setActiveNav] = useState('notebook')
+  const [studioTab, setStudioTab] = useState('data')
+  const [searchQuery, setSearchQuery] = useState('')
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', dark)
@@ -72,9 +76,7 @@ export default function App() {
     }
     api
       .get('/api/auth/me')
-      .then((u) => {
-        setUser(u)
-      })
+      .then((u) => setUser(u))
       .catch(() => setToken(''))
       .finally(() => setCheckingAuth(false))
   }, [])
@@ -118,9 +120,14 @@ export default function App() {
     )
   }
 
+  function handleSelectNav(navId, nextStudioTab) {
+    setActiveNav(navId)
+    if (nextStudioTab) setStudioTab(nextStudioTab)
+  }
+
   if (checkingAuth) {
     return (
-      <div className="min-h-screen flex items-center justify-center text-sm text-slate-500">
+      <div className="min-h-screen flex items-center justify-center sidebar-glow text-emerald-100 text-sm">
         Loading StudyMind AI...
       </div>
     )
@@ -131,44 +138,59 @@ export default function App() {
   }
 
   return (
-    <div className="h-screen flex flex-col overflow-hidden bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+    <div className="h-screen flex flex-col overflow-hidden bg-[#eef6f1] dark:bg-slate-950 text-slate-900 dark:text-slate-100">
       <TopBar
         user={user}
         status={status}
         dark={dark}
+        searchQuery={searchQuery}
+        onSearchChange={setSearchQuery}
         onToggleDark={() => setDark((d) => !d)}
         onChangeMode={handleChangeMode}
         onToggleConsent={handleToggleConsent}
         onLogout={handleLogout}
       />
 
-      <main className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-[290px_1fr_360px]">
-        <SourcesPanel
+      <div className="flex-1 min-h-0 flex overflow-hidden">
+        <SideNav
+          activeNav={activeNav}
+          onSelectNav={handleSelectNav}
           notebooks={notebooks}
           activeNotebook={activeNotebook}
-          documents={documents}
-          selectedDocIds={selectedDocIds}
           onSelectNotebook={setActiveNotebook}
-          onToggleDoc={toggleDoc}
           onRefreshNotebooks={refreshNotebooks}
-          onRefreshDocuments={() => refreshDocuments()}
         />
 
-        <ChatPanel
-          activeNotebook={activeNotebook}
-          messages={messages}
-          selectedDocIds={selectedDocIds}
-          allowExternalAi={Boolean(user.allow_external_ai)}
-          onMessagesChange={setMessages}
-          onNoteSaved={() => setNotesRefreshKey((k) => k + 1)}
-        />
+        <main className="flex-1 min-h-0 min-w-0 p-2.5 grid grid-cols-1 lg:grid-cols-[275px_1fr_365px] gap-2.5 overflow-hidden">
+          <SourcesPanel
+            activeNotebook={activeNotebook}
+            documents={documents}
+            selectedDocIds={selectedDocIds}
+            searchQuery={searchQuery}
+            onToggleDoc={toggleDoc}
+            onRefreshNotebooks={refreshNotebooks}
+            onRefreshDocuments={() => refreshDocuments()}
+          />
 
-        <StudioPanel
-          activeNotebook={activeNotebook}
-          allowExternalAi={Boolean(user.allow_external_ai)}
-          notesRefreshKey={notesRefreshKey}
-        />
-      </main>
+          <ChatPanel
+            activeNotebook={activeNotebook}
+            documents={documents}
+            messages={messages}
+            selectedDocIds={selectedDocIds}
+            allowExternalAi={Boolean(user.allow_external_ai)}
+            onMessagesChange={setMessages}
+            onNoteSaved={() => setNotesRefreshKey((k) => k + 1)}
+          />
+
+          <StudioPanel
+            activeNotebook={activeNotebook}
+            allowExternalAi={Boolean(user.allow_external_ai)}
+            notesRefreshKey={notesRefreshKey}
+            forcedTab={studioTab}
+            onTabChange={(t) => setStudioTab(t)}
+          />
+        </main>
+      </div>
     </div>
   )
 }

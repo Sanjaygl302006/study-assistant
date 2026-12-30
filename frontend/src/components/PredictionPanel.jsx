@@ -71,15 +71,16 @@ export default function PredictionPanel({ activeNotebook }) {
 
   return (
     <div className="space-y-3">
-      <div className="text-[10px] text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 rounded-lg p-2">
-        Scores represent <b>study priority indices</b> derived from historical frequency, NLP similarity, and trained ML/DL models — never guarantees of future exam questions.
+      <div className="text-[10px] text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 rounded-xl p-2.5">
+        Scores represent <b>study priority indices</b> derived from historical frequency, NLP
+        similarity, and trained ML/DL models — never guarantees of future exam questions.
       </div>
 
       <div className="grid grid-cols-2 gap-1.5">
         <select
           value={topK}
           onChange={(e) => setTopK(Number(e.target.value))}
-          className="text-xs rounded border border-slate-300 dark:border-slate-700 bg-transparent px-2 py-1.5"
+          className="text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2 py-1.5"
         >
           <option value={10}>Top 10 Questions</option>
           <option value={20}>Top 20 Questions</option>
@@ -87,37 +88,37 @@ export default function PredictionPanel({ activeNotebook }) {
         </select>
         <input
           type="number"
-          placeholder="Cutoff year (e.g. 2025)"
+          placeholder="Cutoff year (2025)"
           value={targetYear}
           onChange={(e) => setTargetYear(e.target.value)}
-          className="text-xs rounded border border-slate-300 dark:border-slate-700 bg-transparent px-2 py-1.5"
+          className="text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2 py-1.5"
         />
       </div>
 
       <button
         disabled={busy || !activeNotebook}
         onClick={generate}
-        className="w-full flex items-center justify-center gap-1.5 text-xs py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-medium disabled:opacity-50"
+        className="w-full flex items-center justify-center gap-1.5 text-xs py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-semibold shadow-sm disabled:opacity-50"
       >
-        <Target size={13} /> Generate Priority Predictions & Model Paper
+        <Target size={13} /> Generate Priority Predictions
       </button>
 
       {error && (
-        <div className="text-[11px] text-red-600 bg-red-50 dark:bg-red-950/40 p-2 rounded-lg">
+        <div className="text-[11px] text-rose-600 bg-rose-50 dark:bg-rose-950/40 p-2 rounded-xl">
           {error}
         </div>
       )}
 
       {papers.length > 0 && activePred && (
-        <div className="p-2 rounded-lg border border-slate-200 dark:border-slate-800 space-y-1.5">
-          <div className="text-[11px] font-semibold flex items-center gap-1">
-            <TrendingUp size={12} className="text-emerald-600" /> Evaluate vs Actual Exam Paper
+        <div className="p-2.5 rounded-xl border border-emerald-200 dark:border-emerald-900 bg-emerald-50/50 dark:bg-emerald-950/20 space-y-1.5">
+          <div className="text-[11px] font-bold flex items-center gap-1 text-emerald-900 dark:text-emerald-300">
+            <TrendingUp size={13} /> Evaluate vs Actual Exam Paper
           </div>
           <div className="flex gap-1.5">
             <select
               value={evalPaperId}
               onChange={(e) => setEvalPaperId(e.target.value)}
-              className="flex-1 text-[11px] rounded border border-slate-300 dark:border-slate-700 bg-transparent px-1.5 py-1"
+              className="flex-1 text-[11px] rounded-lg border border-emerald-200 dark:border-emerald-800 bg-white dark:bg-slate-800 px-2 py-1"
             >
               {papers.map((p) => (
                 <option key={p.id} value={p.id}>
@@ -128,13 +129,13 @@ export default function PredictionPanel({ activeNotebook }) {
             <button
               onClick={evaluate}
               disabled={busy}
-              className="text-[11px] px-2.5 py-1 rounded bg-emerald-600 text-white hover:bg-emerald-700"
+              className="text-[11px] px-3 py-1 rounded-lg bg-emerald-700 text-white font-semibold hover:bg-emerald-800"
             >
               Score
             </button>
           </div>
           {evaluations[0] && (
-            <div className="text-[10px] text-emerald-700 dark:text-emerald-300 grid grid-cols-2 gap-1 pt-1">
+            <div className="text-[10px] text-emerald-800 dark:text-emerald-300 grid grid-cols-2 gap-1 pt-1">
               <span>Precision@K: <b>{(evaluations[0].precision_at_k * 100).toFixed(1)}%</b></span>
               <span>Recall@K: <b>{(evaluations[0].recall_at_k * 100).toFixed(1)}%</b></span>
               <span>F1 Score: <b>{(evaluations[0].f1_score * 100).toFixed(1)}%</b></span>
@@ -145,22 +146,22 @@ export default function PredictionPanel({ activeNotebook }) {
       )}
 
       {activePred && (
-        <div className="max-h-72 overflow-y-auto space-y-1.5 pr-1">
+        <div className="max-h-72 overflow-y-auto space-y-2 pr-0.5">
           {activePred.predicted_items?.map((item, idx) => (
             <div
               key={idx}
-              className="p-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-[11px] space-y-1"
+              className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 text-[11px] space-y-1 shadow-sm"
             >
               <div className="flex items-start justify-between gap-2">
-                <span className="font-medium leading-snug">
+                <span className="font-semibold text-slate-800 dark:text-slate-100 leading-snug">
                   #{idx + 1} {item.question}
                 </span>
-                <span className="shrink-0 px-1.5 py-0.5 rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-semibold text-[10px]">
+                <span className="shrink-0 px-1.5 py-0.5 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 font-bold text-[10px]">
                   {item.study_priority_score}
                 </span>
               </div>
               <div className="text-[10px] text-slate-500">
-                {item.unit} · {item.expected_marks} marks · seen {item.historical_occurrences}x
+                {item.unit} · {item.expected_marks}M · seen {item.historical_occurrences}x
               </div>
               <div className="text-[10px] text-slate-400">
                 {item.reasons?.join(' • ')}
